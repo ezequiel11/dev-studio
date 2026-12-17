@@ -4,8 +4,8 @@ import { business } from '../config/business'
 
 export const navigation = [['inicio', 'Inicio'], ['servicios', 'Servicios'], ['proyectos', 'Proyectos'], ['precios', 'Precios'], ['proceso', 'Proceso'], ['preguntas', 'Preguntas frecuentes'], ['contacto', 'Contacto']] as const
 
-export function Brand() {
-  return <a className="brand" href="#inicio" aria-label={business.name + ' · Inicio'}><img src={business.brand.mark} width="36" height="36" alt="" /><span>{business.name}</span></a>
+export function Brand({ href = '#inicio' }: { href?: string }) {
+  return <a className="brand" href={href} aria-label={business.name + ' · Inicio'}><img src={business.brand.mark} width="36" height="36" alt="" /><span>{business.name}</span></a>
 }
 
 export function Navigation() {

@@ -6,6 +6,7 @@ import { business } from './config/business'
 import { services, type ServiceId } from './config/services'
 import { pricing, pricingDisclaimer } from './config/pricing'
 import { projects } from './config/projects'
+import { orderPage } from './config/orderPage'
 import { faq } from './config/faq'
 import { processSteps } from './config/process'
 import { contactLinks, mxn } from './quote'
@@ -66,6 +67,7 @@ export default function App() {
         <div className="portfolio-grid">{projects.map(project => <article className="panel project-card" key={project.id}>
           <div className={`project-visual ${project.id}`}><span className="preview-label">Vista ilustrativa</span>{project.id === 'orders' ? <Dashboard /> : <StorePreview />}</div>
           <div className="project-copy"><p className="eyebrow">{project.category}</p><h3>{project.title}</h3><p>{project.description}</p><ul className="tags">{project.stack.map(tech => <li key={tech}>{tech}</li>)}</ul>
+          {project.id === 'orders' && <a href={orderPage.path} className="card-link project-product-link">Probar el sistema de pedidos <ArrowRight size={16} /></a>}
           <div className="project-actions"><button type="button" className="card-link" onClick={() => setDialog(project)} aria-label={`Ver detalles de ${project.title}`}>Ver detalles <ArrowUpRight size={16} /></button><a href="#cotizador" className="button secondary" onClick={() => quoteService(project.service)}>Quiero algo similar</a></div></div>
         </article>)}</div>
       </div></section>
@@ -108,7 +110,7 @@ export default function App() {
     </main>
     <footer><div className="container footer-grid">
       <div><Brand /><p>Desarrollo de páginas web, aplicaciones y software personalizado para negocios en México.</p></div>
-      <div><h2>Explora</h2>{navigation.slice(1).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}</div>
+      <div><h2>Explora</h2><a href={orderPage.path}>Sistema de pedidos</a>{navigation.slice(1).map(([id, label]) => <a key={id} href={'#' + id}>{label}</a>)}</div>
       <div><h2>Servicios</h2>{services.slice(0, 4).map(service => <a key={service.id} href="#cotizador" onClick={() => quoteService(service.id)}>{service.title}</a>)}</div>
       <div><h2>Contacto</h2><a href="#contacto">Formulario de contacto</a>{channels.whatsapp && <a href={channels.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>}{channels.email && <a href={channels.email}>Correo electrónico</a>}{business.github && <a href={business.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={13} /></a>}{business.socials.filter(social => Boolean(social.url)).map(social => <a href={social.url} key={social.url}>{social.label}</a>)}</div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} {business.name}</span><button className="text-button" type="button" onClick={() => setDialog('privacy')}>Aviso de privacidad</button></div>
