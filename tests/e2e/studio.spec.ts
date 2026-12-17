@@ -1,4 +1,13 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+import { business } from '../../src/config/business'
+
+async function useContactChannels(page: Page, channels: Pick<typeof business, 'whatsapp' | 'email'>) {
+  await page.route(/\/src\/config\/business\.ts(?:\?.*)?$/, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: `export const business = ${JSON.stringify({ ...business, ...channels })}`,
+  }))
+  await page.reload()
+}
 
 test.beforeEach(async ({ page }) => { await page.goto('/') })
 
@@ -16,6 +25,7 @@ test('navega por escritorio y muestra el proyecto en un diálogo accesible', asy
 })
 
 test('completa una cotización, valida selección y copia el resumen', async ({ page, context }) => {
+  await useContactChannels(page, { whatsapp: '', email: '' })
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.getByRole('link', { name: 'Cotizar mi proyecto' }).click()
   const quote = page.locator('#cotizador')
@@ -82,14 +92,7 @@ for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
 }
 
 test('genera enlaces de WhatsApp y correo con una configuración de prueba aislada', async ({ page }) => {
-  await page.route(/\/src\/config\/business\.ts(?:\?.*)?$/, async route => {
-    const response = await route.fetch()
-    const body = (await response.text())
-      .replace(/(whatsapp:\s*)["']["']/, '$1"525500000000"')
-      .replace(/(email:\s*)["']["']/, '$1"cotizaciones@example.test"')
-    await route.fulfill({ response, body })
-  })
-  await page.reload()
+  await useContactChannels(page, { whatsapp: '525500000000', email: 'cotizaciones@example.test' })
   const contact = page.locator('#contacto')
   await contact.getByLabel('Nombre', { exact: true }).fill('María & Luz')
   await contact.getByLabel('Correo electrónico').fill('cliente@example.test')
@@ -99,7 +102,7 @@ test('genera enlaces de WhatsApp y correo con una configuración de prueba aisla
   await contact.getByRole('button', { name: 'Preparar mi mensaje' }).click()
 
   const whatsapp = new URL((await contact.getByRole('link', { name: 'Enviar por WhatsApp' }).getAttribute('href'))!)
-  expect(whatsapp.origin).toBe('https://wa.me')
+  expect(whatsapp.origin + whatsapp.pathname).toBe('https://wa.me/525500000000')
   expect(whatsapp.searchParams.get('text')).toContain('Negocio: Té #1')
   const email = new URL((await contact.getByRole('link', { name: 'Enviar por correo' }).getAttribute('href'))!)
   expect(email.pathname).toBe('cotizaciones@example.test')
