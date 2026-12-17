@@ -141,6 +141,7 @@ h1, h2, h3, h4 { font-family: var(--heading); }
 .tags li { color: #c4d5ef; font-size: 11px; border: 1px solid #2a3957; background: #18233b; padding: 4px 8px; border-radius: 5px; }
 .project-actions { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .project-actions > * { max-width: 100%; }
+.project-product-link { margin-bottom: 9px; }
 .store-preview { background: #e9dfd4; color: #382b32; border-radius: 11px; overflow: hidden; min-height: 250px; font-family: var(--heading); box-shadow: 0 12px 42px #130d22ac; }
 .store-top { display: flex; justify-content: space-between; align-items: center; padding: 13px 17px; border-bottom: 1px solid #d5c5bb; font-size: 9px; }
 .store-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 10px; padding: 14px 17px; }
